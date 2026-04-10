@@ -45,8 +45,6 @@ public class DoABarrelRollClient {
                 .useModifier(RotationModifiers::reorient, ModConfig.INSTANCE::getAutomaticRighting),
                 1000, FALL_FLYING_GROUP);
 
-        ClientEvents.SERVER_CONFIG_UPDATE.register(ModConfig.INSTANCE::notifyPlayerOfServerConfig);
-
         ModConfig.touch();
 
         // Init barrel rollery.
@@ -67,16 +65,14 @@ public class DoABarrelRollClient {
     }
 
     public static boolean isFallFlying() {
-        if (!ClientNetworking.HANDSHAKE_CLIENT.getConfig().map(LimitedModConfigServer::forceEnabled).orElse(false)) {
-            var hybrid = ModConfig.INSTANCE.getActivationBehaviour() == ActivationBehaviour.HYBRID ||
-                    ModConfig.INSTANCE.getActivationBehaviour() == ActivationBehaviour.HYBRID_TOGGLE;
-            if (hybrid && !MixinHooks.thirdJump) {
-                return false;
-            }
+        var hybrid = ModConfig.INSTANCE.getActivationBehaviour() == ActivationBehaviour.HYBRID ||
+                ModConfig.INSTANCE.getActivationBehaviour() == ActivationBehaviour.HYBRID_TOGGLE;
+        if (hybrid && !MixinHooks.thirdJump) {
+            return false;
+        }
 
-            if (!ModConfig.INSTANCE.getModEnabled()) {
-                return false;
-            }
+        if (!ModConfig.INSTANCE.getModEnabled()) {
+            return false;
         }
 
         var player = MinecraftClient.getInstance().player;

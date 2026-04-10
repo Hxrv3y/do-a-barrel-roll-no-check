@@ -173,20 +173,7 @@ public class ModConfig {
     }
 
     public boolean getEnableThrust() {
-        if (general.thrust.enable_thrust) {
-            ClientPlayerEntity player;
-            if (DoABarrelRollClient.isConnectedToRealms() &&
-                    (player = MinecraftClient.getInstance().player) != null &&
-                    player.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS)) {
-                return true;
-            }
-
-            return ClientNetworking.HANDSHAKE_CLIENT.getConfig()
-                    .map(LimitedModConfigServer::allowThrusting)
-                    .orElse(false);
-        }
-
-        return false;
+        return general.thrust.enable_thrust;
     }
 
     public boolean getEnableThrustClient() {
@@ -436,15 +423,6 @@ public class ModConfig {
         }
 
         return RotationInstant.of(pitch, yaw, roll);
-    }
-
-    public void notifyPlayerOfServerConfig(LimitedModConfigServer serverConfig) {
-        if (!serverConfig.allowThrusting() && general.thrust.enable_thrust) {
-            ToastUtil.toasty("thrusting_disabled_by_server");
-        }
-        if (serverConfig.forceEnabled() && !general.mod_enabled) {
-            ToastUtil.toasty("mod_forced_enabled_by_server");
-        }
     }
 
     /**
