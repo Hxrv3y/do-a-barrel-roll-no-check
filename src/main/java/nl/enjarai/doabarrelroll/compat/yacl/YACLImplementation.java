@@ -41,8 +41,8 @@ public class YACLImplementation {
                 (player = MinecraftClient.getInstance().player) != null && player.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS);
         var serverConfig = ClientNetworking.HANDSHAKE_CLIENT.getConfig();
 
-        var thrustingAllowed = new Dependable(serverConfig.map(LimitedModConfigServer::allowThrusting).orElse(!inWorld || onRealms));
-        var allowDisabled = new Dependable(!serverConfig.map(LimitedModConfigServer::forceEnabled).orElse(false));
+        var thrustingAllowed = new Dependable(true);
+        var allowDisabled = new Dependable(true);
 
         var builder = YetAnotherConfigLib.createBuilder()
                 .title(getText("title"))
@@ -287,9 +287,6 @@ public class YACLImplementation {
         } else mut = null;
 
         Consumer<LimitedModConfigServer> configListener = config -> {
-            // Update options that have dependent availability.
-            thrustingAllowed.set(config.allowThrusting());
-            allowDisabled.set(!config.forceEnabled());
         };
 
         return builder
